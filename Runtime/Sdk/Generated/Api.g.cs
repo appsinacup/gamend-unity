@@ -2900,6 +2900,20 @@ namespace Gamend
         // Users
 
         /// <summary>
+        /// Change the account's email with the emailed code
+        /// </summary>
+        /// <remarks>
+        /// POST /api/v1/me/email/confirm
+        /// body: code (required).
+        /// </remarks>
+        public Task<Response> UsersConfirmCurrentUserEmailChange(JObject body)
+        {
+            if (!Query.Given(body, "code")) return _rest.Refuse("UsersConfirmCurrentUserEmailChange", "code");
+            var path = "/api/v1/me/email/confirm";
+            return _rest.Send("POST", path, Body.Of(body));
+        }
+
+        /// <summary>
         /// Request an avatar upload ticket
         /// </summary>
         /// <remarks>
@@ -2986,6 +3000,20 @@ namespace Gamend
         {
             if (!Query.Given(body, "icon")) return _rest.Refuse("UsersPickCurrentUserAvatarIcon", "icon");
             var path = "/api/v1/me/avatar/icon";
+            return _rest.Send("POST", path, Body.Of(body));
+        }
+
+        /// <summary>
+        /// Ask to change the account's email
+        /// </summary>
+        /// <remarks>
+        /// POST /api/v1/me/email
+        /// body: email (required), current_password.
+        /// </remarks>
+        public Task<Response> UsersRequestCurrentUserEmailChange(JObject body)
+        {
+            if (!Query.Given(body, "email")) return _rest.Refuse("UsersRequestCurrentUserEmailChange", "email");
+            var path = "/api/v1/me/email";
             return _rest.Send("POST", path, Body.Of(body));
         }
 

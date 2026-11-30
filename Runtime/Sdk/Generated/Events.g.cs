@@ -14,6 +14,7 @@ namespace Gamend
         public const string AccountUnbanned = "account_unbanned";
         public const string ChatMuted = "chat_muted";
         public const string ChatUnmuted = "chat_unmuted";
+        public const string EntitlementChanged = "entitlement_changed";
         public const string FriendAdded = "friend_added";
         public const string FriendBlocked = "friend_blocked";
         public const string FriendChatMessage = "friend_chat_message";
@@ -81,6 +82,7 @@ namespace Gamend
         public const string PartyMemberOnline = "party_member_online";
         public const string PartyMemberUpdated = "party_member_updated";
         public const string PartyUpdated = "party_updated";
+        public const string PurchaseUpdated = "purchase_updated";
         public const string QuestClaimed = "quest_claimed";
         public const string QuestCompleted = "quest_completed";
         public const string QuestProgress = "quest_progress";
@@ -139,6 +141,8 @@ namespace Gamend
             new Row("user", "kv_deleted", "kv_deleted"),
             new Row("user", "wallet_updated", "wallet_updated"),
             new Row("user", "inventory_updated", "inventory_updated"),
+            new Row("user", "purchase_updated", "purchase_updated"),
+            new Row("user", "entitlement_changed", "entitlement_changed"),
             new Row("user", "result_started", "result_started"),
             new Row("user", "result_event", "result_event"),
             new Row("user", "result_ended", "result_ended"),

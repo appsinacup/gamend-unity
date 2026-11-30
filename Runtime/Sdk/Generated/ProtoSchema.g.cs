@@ -222,6 +222,37 @@ namespace Gamend
             new Field(3, "delta", Label.Singular, FieldType.Sint64, -1),
         };
 
+        private static readonly Field[] FieldsPurchase =
+        {
+            new Field(1, "id", Label.Singular, FieldType.String, -1),
+            new Field(2, "order_id", Label.Singular, FieldType.String, -1),
+            new Field(3, "provider", Label.Singular, FieldType.String, -1),
+            new Field(4, "provider_transaction_id", Label.Singular, FieldType.String, -1),
+            new Field(5, "status", Label.Singular, FieldType.String, -1),
+            new Field(6, "product_id", Label.Singular, FieldType.String, -1),
+            new Field(7, "provider_product_id", Label.Singular, FieldType.String, -1),
+            new Field(8, "quantity", Label.Singular, FieldType.Int64, -1),
+            new Field(9, "currency", Label.Singular, FieldType.String, -1),
+            new Field(10, "amount", Label.Singular, FieldType.Int64, -1),
+            new Field(11, "environment", Label.Singular, FieldType.String, -1),
+            new Field(12, "purchased_at_ms", Label.Singular, FieldType.Int64, -1),
+            new Field(13, "expires_at_ms", Label.Singular, FieldType.Int64, -1),
+            new Field(14, "revoked_at_ms", Label.Singular, FieldType.Int64, -1),
+        };
+
+        private static readonly Field[] FieldsEntitlement =
+        {
+            new Field(1, "id", Label.Singular, FieldType.String, -1),
+            new Field(2, "key", Label.Singular, FieldType.String, -1),
+            new Field(3, "status", Label.Singular, FieldType.String, -1),
+            new Field(4, "product_id", Label.Singular, FieldType.String, -1),
+            new Field(5, "source_purchase_id", Label.Singular, FieldType.String, -1),
+            new Field(6, "starts_at_ms", Label.Singular, FieldType.Int64, -1),
+            new Field(7, "expires_at_ms", Label.Singular, FieldType.Int64, -1),
+            new Field(8, "revoked_at_ms", Label.Singular, FieldType.Int64, -1),
+            new Field(9, "metadata_json", Label.Singular, FieldType.Bytes, -1),
+        };
+
         private static readonly Field[] FieldsChatMute =
         {
             new Field(1, "scope", Label.Singular, FieldType.String, -1),
@@ -292,7 +323,7 @@ namespace Gamend
             new Field(7, "ready_count", Label.Singular, FieldType.Int32, -1),
             new Field(8, "your_state", Label.Singular, FieldType.String, -1),
             new Field(9, "reason", Label.Singular, FieldType.String, -1),
-            new Field(10, "participants", Label.Repeated, FieldType.Message, 27),
+            new Field(10, "participants", Label.Repeated, FieldType.Message, 29),
             new Field(11, "party_id", Label.Singular, FieldType.String, -1),
             new Field(12, "opened_by", Label.Singular, FieldType.String, -1),
             new Field(13, "metadata_json", Label.Singular, FieldType.Bytes, -1),
@@ -334,7 +365,7 @@ namespace Gamend
         private static readonly Field[] FieldsPlayResultEventPushed =
         {
             new Field(1, "result_id", Label.Singular, FieldType.String, -1),
-            new Field(2, "event", Label.Singular, FieldType.Message, 31),
+            new Field(2, "event", Label.Singular, FieldType.Message, 33),
         };
 
         private static readonly Field[] FieldsAccountBan =
@@ -432,9 +463,9 @@ namespace Gamend
 
         private static readonly Field[] FieldsRtcEnvelope =
         {
-            new Field(1, "call_hook", Label.Optional, FieldType.Message, 45),
-            new Field(2, "hook_reply", Label.Optional, FieldType.Message, 46),
-            new Field(3, "hook_error", Label.Optional, FieldType.Message, 47),
+            new Field(1, "call_hook", Label.Optional, FieldType.Message, 47),
+            new Field(2, "hook_reply", Label.Optional, FieldType.Message, 48),
+            new Field(3, "hook_error", Label.Optional, FieldType.Message, 49),
         };
 
         internal static readonly Message[] Messages =
@@ -459,6 +490,8 @@ namespace Gamend
             new Message("PartyInviteEvent", FieldsPartyInviteEvent),
             new Message("WalletChange", FieldsWalletChange),
             new Message("InventoryChange", FieldsInventoryChange),
+            new Message("Purchase", FieldsPurchase),
+            new Message("Entitlement", FieldsEntitlement),
             new Message("ChatMute", FieldsChatMute),
             new Message("ChatUnmute", FieldsChatUnmute),
             new Message("TournamentEvent", FieldsTournamentEvent),
