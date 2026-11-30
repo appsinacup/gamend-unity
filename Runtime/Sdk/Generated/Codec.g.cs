@@ -342,9 +342,11 @@ namespace Gamend.Models
             var v = new ClientLogEntry();
             v.At = Field<double>(o, "at", ReadDouble, v.At);
             v.Category = Field<string>(o, "category", ReadString, v.Category);
+            v.Data = Field<JToken>(o, "data", ReadToken, v.Data);
             v.Level = Field<string>(o, "level", ReadString, v.Level);
             v.LobbyId = Field<string>(o, "lobby_id", ReadString, v.LobbyId);
             v.Message = Field<string>(o, "message", ReadString, v.Message);
+            v.Name = Field<string>(o, "name", ReadString, v.Name);
             v.Screen = Field<string>(o, "screen", ReadString, v.Screen);
             v.Seq = Field<long>(o, "seq", ReadLong, v.Seq);
             value = v;
@@ -357,9 +359,11 @@ namespace Gamend.Models
             var j = new JObject();
             j["at"] = WriteDouble(v.At);
             j["category"] = WriteString(v.Category);
+            j["data"] = WriteToken(v.Data);
             j["level"] = WriteString(v.Level);
             j["lobby_id"] = WriteString(v.LobbyId);
             j["message"] = WriteString(v.Message);
+            j["name"] = WriteString(v.Name);
             j["screen"] = WriteString(v.Screen);
             j["seq"] = WriteLong(v.Seq);
             return j;
@@ -428,6 +432,7 @@ namespace Gamend.Models
             v.BatchMax = Field<long>(o, "batch_max", ReadLong, v.BatchMax);
             v.Categories = Field<Dictionary<string, string>>(o, "categories", MapOf<string>(ReadString), v.Categories);
             v.Enabled = Field<bool>(o, "enabled", ReadBool, v.Enabled);
+            v.Events = Field<JToken>(o, "events", ReadToken, v.Events);
             v.Level = Field<string>(o, "level", ReadString, v.Level);
             v.MessageMaxBytes = Field<long>(o, "message_max_bytes", ReadLong, v.MessageMaxBytes);
             value = v;
@@ -441,6 +446,7 @@ namespace Gamend.Models
             j["batch_max"] = WriteLong(v.BatchMax);
             j["categories"] = MapWriter<string>(WriteString)(v.Categories);
             j["enabled"] = WriteBool(v.Enabled);
+            j["events"] = WriteToken(v.Events);
             j["level"] = WriteString(v.Level);
             j["message_max_bytes"] = WriteLong(v.MessageMaxBytes);
             return j;

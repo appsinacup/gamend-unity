@@ -238,6 +238,11 @@ namespace Gamend.Models
         /// </summary>
         public string Category { get; set; } = "";
         /// <summary>
+        /// The event's fields: numbers, booleans and short strings (128 bytes), at most the
+        /// policy's data_max_keys. Anything else is left out.
+        /// </summary>
+        public JToken Data { get; set; } = JValue.CreateNull();
+        /// <summary>
         /// Client level. Carried through as data; see the capture policy.
         /// </summary>
         public string Level { get; set; } = "";
@@ -246,9 +251,15 @@ namespace Gamend.Models
         /// </summary>
         public string LobbyId { get; set; } = "";
         /// <summary>
-        /// The line itself.
+        /// The line itself. May be left out when the entry names an event: the line is then its
+        /// name and fields.
         /// </summary>
         public string Message { get; set; } = "";
+        /// <summary>
+        /// The event this entry is, e.g. frames, memory, screen, tap. Kept as a row of the
+        /// run's events (see the policy's events), with data as its fields.
+        /// </summary>
+        public string Name { get; set; } = "";
         /// <summary>
         /// Where the player was, used to band a session into phases.
         /// </summary>
@@ -316,6 +327,11 @@ namespace Gamend.Models
         /// Collect at all.
         /// </summary>
         public bool Enabled { get; set; }
+        /// <summary>
+        /// Entries that name an event: whether they are kept as rows, the names not wanted, and
+        /// the most fields an event keeps.
+        /// </summary>
+        public JToken Events { get; set; } = JValue.CreateNull();
         /// <summary>
         /// Lowest level to upload.
         /// </summary>
