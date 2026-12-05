@@ -1769,6 +1769,21 @@ namespace Gamend
         }
 
         /// <summary>
+        /// Move between lobbies
+        /// </summary>
+        /// <remarks>
+        /// POST /api/v1/lobbies/{id}/move
+        /// body: from_lobby_id (required), password.
+        /// </remarks>
+        public Task<Response> LobbiesMoveLobby(string id, JObject body)
+        {
+            if (string.IsNullOrEmpty(id)) return _rest.Refuse("LobbiesMoveLobby", "id");
+            if (!Query.Given(body, "from_lobby_id")) return _rest.Refuse("LobbiesMoveLobby", "from_lobby_id");
+            var path = "/api/v1/lobbies/" + Query.Escape(id) + "/move";
+            return _rest.Send("POST", path, Body.Of(body));
+        }
+
+        /// <summary>
         /// Quick-join or create a lobby
         /// </summary>
         /// <remarks>
@@ -1778,6 +1793,20 @@ namespace Gamend
         public Task<Response> LobbiesQuickJoin(JObject body)
         {
             var path = "/api/v1/lobbies/quick_join";
+            return _rest.Send("POST", path, Body.Of(body));
+        }
+
+        /// <summary>
+        /// Replace a lobby (host only)
+        /// </summary>
+        /// <remarks>
+        /// POST /api/v1/lobbies/{id}/replace
+        /// body: is_hidden, is_locked, max_users, metadata, password, slowdown, title.
+        /// </remarks>
+        public Task<Response> LobbiesReplaceLobby(string id, JObject body)
+        {
+            if (string.IsNullOrEmpty(id)) return _rest.Refuse("LobbiesReplaceLobby", "id");
+            var path = "/api/v1/lobbies/" + Query.Escape(id) + "/replace";
             return _rest.Send("POST", path, Body.Of(body));
         }
 
@@ -1858,6 +1887,20 @@ namespace Gamend
         {
             var path = "/api/v1/matchmaking/stats";
             return _rest.Send("GET", path, Body.None);
+        }
+
+        /// <summary>
+        /// Replace a queued matchmaking ticket
+        /// </summary>
+        /// <remarks>
+        /// POST /api/v1/matchmaking/tickets/{id}/replace
+        /// body: match_params, max_players, min_players.
+        /// </remarks>
+        public Task<Response> MatchmakingReplaceTicket(string id, JObject body)
+        {
+            if (string.IsNullOrEmpty(id)) return _rest.Refuse("MatchmakingReplaceTicket", "id");
+            var path = "/api/v1/matchmaking/tickets/" + Query.Escape(id) + "/replace";
+            return _rest.Send("POST", path, Body.Of(body));
         }
 
         // Notifications
@@ -2178,6 +2221,20 @@ namespace Gamend
         {
             var path = "/api/v1/parties/stats";
             return _rest.Send("GET", path, Body.None);
+        }
+
+        /// <summary>
+        /// Replace a party (leader only)
+        /// </summary>
+        /// <remarks>
+        /// POST /api/v1/parties/{id}/replace
+        /// body: max_size, metadata.
+        /// </remarks>
+        public Task<Response> PartiesReplaceParty(string id, JObject body)
+        {
+            if (string.IsNullOrEmpty(id)) return _rest.Refuse("PartiesReplaceParty", "id");
+            var path = "/api/v1/parties/" + Query.Escape(id) + "/replace";
+            return _rest.Send("POST", path, Body.Of(body));
         }
 
         /// <summary>
@@ -2584,6 +2641,36 @@ namespace Gamend
         public Task<Response> ReadyChecksOpenParty(JObject body)
         {
             var path = "/api/v1/parties/ready_check";
+            return _rest.Send("POST", path, Body.Of(body));
+        }
+
+        /// <summary>
+        /// Replace the named lobby ready check
+        /// </summary>
+        /// <remarks>
+        /// POST /api/v1/lobbies/{id}/ready_check/{check_id}/replace
+        /// body: metadata, timeout_ms.
+        /// </remarks>
+        public Task<Response> ReadyChecksReplaceLobby(string id, string checkId, JObject body)
+        {
+            if (string.IsNullOrEmpty(id)) return _rest.Refuse("ReadyChecksReplaceLobby", "id");
+            if (string.IsNullOrEmpty(checkId)) return _rest.Refuse("ReadyChecksReplaceLobby", "check_id");
+            var path = "/api/v1/lobbies/" + Query.Escape(id) + "/ready_check/" + Query.Escape(checkId) + "/replace";
+            return _rest.Send("POST", path, Body.Of(body));
+        }
+
+        /// <summary>
+        /// Replace the named party ready check
+        /// </summary>
+        /// <remarks>
+        /// POST /api/v1/parties/{id}/ready_check/{check_id}/replace
+        /// body: metadata, timeout_ms.
+        /// </remarks>
+        public Task<Response> ReadyChecksReplaceParty(string id, string checkId, JObject body)
+        {
+            if (string.IsNullOrEmpty(id)) return _rest.Refuse("ReadyChecksReplaceParty", "id");
+            if (string.IsNullOrEmpty(checkId)) return _rest.Refuse("ReadyChecksReplaceParty", "check_id");
+            var path = "/api/v1/parties/" + Query.Escape(id) + "/ready_check/" + Query.Escape(checkId) + "/replace";
             return _rest.Send("POST", path, Body.Of(body));
         }
 
