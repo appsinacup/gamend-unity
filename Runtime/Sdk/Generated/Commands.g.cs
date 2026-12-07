@@ -38,6 +38,17 @@ namespace Gamend
         }
 
         /// <summary>
+        /// kv:subscribe_many on the user channel.
+        /// </summary>
+        /// <remarks>
+        /// parameters: rows (required).
+        /// </remarks>
+        public static Task<Reply> KvSubscribeMany(Realtime realtime, JObject parameters)
+        {
+            return realtime.Push(realtime.UserTopic, "kv:subscribe_many", parameters);
+        }
+
+        /// <summary>
         /// kv:unsubscribe on the user channel.
         /// </summary>
         /// <remarks>
