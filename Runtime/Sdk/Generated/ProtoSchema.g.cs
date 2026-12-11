@@ -200,6 +200,7 @@ namespace Gamend
         private static readonly Field[] FieldsGroupInviteEvent =
         {
             new Field(1, "group_id", Label.Singular, FieldType.String, -1),
+            new Field(2, "group_title", Label.Optional, FieldType.String, -1),
         };
 
         private static readonly Field[] FieldsPartyInviteEvent =
@@ -217,7 +218,7 @@ namespace Gamend
 
         private static readonly Field[] FieldsInventoryChange =
         {
-            new Field(1, "item_code", Label.Singular, FieldType.String, -1),
+            new Field(1, "item", Label.Singular, FieldType.String, -1),
             new Field(2, "quantity", Label.Singular, FieldType.Int64, -1),
             new Field(3, "delta", Label.Singular, FieldType.Sint64, -1),
         };

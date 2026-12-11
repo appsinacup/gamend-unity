@@ -176,6 +176,7 @@ namespace Gamend
         /// <remarks>
         /// POST /api/v1/login/code/confirm
         /// body: email (required), code (required).
+        /// Answers a session without keeping it: Client.Auth signs in.
         /// </remarks>
         public Task<Response> AuthenticationLoginWithCode(JObject body)
         {
@@ -347,6 +348,7 @@ namespace Gamend
         /// <remarks>
         /// POST /api/v1/password/reset/confirm
         /// body: email (required), code (required), password (required).
+        /// Answers a session without keeping it: Client.Auth signs in.
         /// </remarks>
         public Task<Response> AuthenticationResetPassword(JObject body)
         {
@@ -2992,6 +2994,7 @@ namespace Gamend
         /// <remarks>
         /// POST /api/v1/me/email/confirm
         /// body: code (required).
+        /// Answers a session without keeping it: Client.Auth signs in.
         /// </remarks>
         public Task<Response> UsersConfirmCurrentUserEmailChange(JObject body)
         {

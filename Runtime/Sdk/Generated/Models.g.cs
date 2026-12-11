@@ -908,8 +908,8 @@ namespace Gamend.Models
         /// </summary>
         public JToken Action { get; set; } = JValue.CreateNull();
         /// <summary>
-        /// Has an all-time ranking (a `best` board with seasons): its records read with
-        /// `all_time=true` rank every season of the slug as one
+        /// Has an all-time ranking (a `best` or `incr` board with seasons): its records read
+        /// with `all_time=true` rank every season of the slug as one
         /// </summary>
         public bool AllTime { get; set; }
         public string Description { get; set; } = "";
