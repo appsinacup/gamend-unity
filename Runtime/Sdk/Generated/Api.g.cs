@@ -64,7 +64,7 @@ namespace Gamend
         /// </summary>
         /// <remarks>
         /// POST /api/v1/me/providers/apple/ios
-        /// body: code (required), family_name, given_name.
+        /// body: code (required), email_code, family_name, given_name.
         /// </remarks>
         public Task<Response> AuthenticateLinkAppleIos(JObject body)
         {
@@ -78,7 +78,7 @@ namespace Gamend
         /// </summary>
         /// <remarks>
         /// POST /api/v1/me/device
-        /// body: device_id (required).
+        /// body: device_id (required), email_code.
         /// </remarks>
         public Task<Response> AuthenticateLinkDevice(JObject body)
         {
@@ -92,7 +92,7 @@ namespace Gamend
         /// </summary>
         /// <remarks>
         /// POST /api/v1/me/providers/google/id_token
-        /// body: id_token (required).
+        /// body: id_token (required), email_code.
         /// </remarks>
         public Task<Response> AuthenticateLinkGoogleIdToken(JObject body)
         {
@@ -106,7 +106,7 @@ namespace Gamend
         /// </summary>
         /// <remarks>
         /// POST /api/v1/me/providers/{provider}
-        /// body: code (required).
+        /// body: code (required), email_code.
         /// </remarks>
         public Task<Response> AuthenticateLinkProvider(string provider, JObject body)
         {
@@ -121,12 +121,13 @@ namespace Gamend
         /// </summary>
         /// <remarks>
         /// POST /api/v1/me/providers/{provider}/authorize
+        /// body: email_code.
         /// </remarks>
-        public Task<Response> AuthenticateLinkProviderRequest(string provider)
+        public Task<Response> AuthenticateLinkProviderRequest(string provider, JObject body)
         {
             if (string.IsNullOrEmpty(provider)) return _rest.Refuse("AuthenticateLinkProviderRequest", "provider");
             var path = "/api/v1/me/providers/" + Query.Escape(provider) + "/authorize";
-            return _rest.Send("POST", path, Body.None);
+            return _rest.Send("POST", path, Body.Of(body));
         }
 
         /// <summary>
@@ -1106,6 +1107,20 @@ namespace Gamend
         }
 
         /// <summary>
+        /// Get a group by its slug
+        /// </summary>
+        /// <remarks>
+        /// GET /api/v1/groups/by_slug/{owner}/{slug}
+        /// </remarks>
+        public Task<Response> GroupsGetGroupBySlug(string owner, string slug)
+        {
+            if (string.IsNullOrEmpty(owner)) return _rest.Refuse("GroupsGetGroupBySlug", "owner");
+            if (string.IsNullOrEmpty(slug)) return _rest.Refuse("GroupsGetGroupBySlug", "slug");
+            var path = "/api/v1/groups/by_slug/" + Query.Escape(owner) + "/" + Query.Escape(slug);
+            return _rest.Send("GET", path, Body.None);
+        }
+
+        /// <summary>
         /// Get a group's invite link (admin only)
         /// </summary>
         /// <remarks>
@@ -1321,6 +1336,28 @@ namespace Gamend
         public Task<Response> GroupsListMyGroups()
         {
             return GroupsListMyGroups(null);
+        }
+
+        /// <summary>
+        /// List my pending join requests
+        /// </summary>
+        /// <remarks>
+        /// GET /api/v1/groups/join_requests/me
+        /// options: page, page_size.
+        /// </remarks>
+        public Task<Response> GroupsListMyJoinRequests(JObject options)
+        {
+            var path = "/api/v1/groups/join_requests/me";
+            path += Query.Build(options, "page", "page_size");
+            return _rest.Send("GET", path, Body.None);
+        }
+
+        /// <summary>
+        /// List my pending join requests
+        /// </summary>
+        public Task<Response> GroupsListMyJoinRequests()
+        {
+            return GroupsListMyJoinRequests(null);
         }
 
         /// <summary>
@@ -2335,6 +2372,28 @@ namespace Gamend
         }
 
         /// <summary>
+        /// List current user's purchases
+        /// </summary>
+        /// <remarks>
+        /// GET /api/v1/payments/purchases
+        /// options: page, page_size.
+        /// </remarks>
+        public Task<Response> PaymentsPaymentsPurchases(JObject options)
+        {
+            var path = "/api/v1/payments/purchases";
+            path += Query.Build(options, "page", "page_size");
+            return _rest.Send("GET", path, Body.None);
+        }
+
+        /// <summary>
+        /// List current user's purchases
+        /// </summary>
+        public Task<Response> PaymentsPaymentsPurchases()
+        {
+            return PaymentsPaymentsPurchases(null);
+        }
+
+        /// <summary>
         /// Create a Steam MicroTxn transaction
         /// </summary>
         /// <remarks>
@@ -2373,6 +2432,18 @@ namespace Gamend
         {
             var path = "/api/v1/payments/checkout/stripe";
             return _rest.Send("POST", path, Body.Of(body));
+        }
+
+        /// <summary>
+        /// Open Stripe's billing portal
+        /// </summary>
+        /// <remarks>
+        /// POST /api/v1/payments/stripe/portal
+        /// </remarks>
+        public Task<Response> PaymentsPaymentsStripePortal()
+        {
+            var path = "/api/v1/payments/stripe/portal";
+            return _rest.Send("POST", path, Body.None);
         }
 
         /// <summary>
@@ -3068,6 +3139,19 @@ namespace Gamend
         }
 
         /// <summary>
+        /// Get a user by username
+        /// </summary>
+        /// <remarks>
+        /// GET /api/v1/users/by_username/{username}
+        /// </remarks>
+        public Task<Response> UsersGetUserByUsername(string username)
+        {
+            if (string.IsNullOrEmpty(username)) return _rest.Refuse("UsersGetUserByUsername", "username");
+            var path = "/api/v1/users/by_username/" + Query.Escape(username);
+            return _rest.Send("GET", path, Body.None);
+        }
+
+        /// <summary>
         /// The icons and colours an avatar is picked from
         /// </summary>
         /// <remarks>
@@ -3098,13 +3182,25 @@ namespace Gamend
         /// </summary>
         /// <remarks>
         /// POST /api/v1/me/email
-        /// body: email (required), current_password.
+        /// body: email (required), current_password, email_code.
         /// </remarks>
         public Task<Response> UsersRequestCurrentUserEmailChange(JObject body)
         {
             if (!Query.Given(body, "email")) return _rest.Refuse("UsersRequestCurrentUserEmailChange", "email");
             var path = "/api/v1/me/email";
             return _rest.Send("POST", path, Body.Of(body));
+        }
+
+        /// <summary>
+        /// Email a code that approves an account change
+        /// </summary>
+        /// <remarks>
+        /// POST /api/v1/me/email_code
+        /// </remarks>
+        public Task<Response> UsersRequestCurrentUserEmailCode()
+        {
+            var path = "/api/v1/me/email_code";
+            return _rest.Send("POST", path, Body.None);
         }
 
         /// <summary>
@@ -3162,7 +3258,7 @@ namespace Gamend
         /// </summary>
         /// <remarks>
         /// PATCH /api/v1/me/password
-        /// body: password (required), current_password.
+        /// body: password (required), current_password, email_code.
         /// </remarks>
         public Task<Response> UserUpdateCurrentUserPassword(JObject body)
         {

@@ -202,6 +202,8 @@ namespace Gamend
         {
             new Field(1, "group_id", Label.Singular, FieldType.String, -1),
             new Field(2, "group_title", Label.Optional, FieldType.String, -1),
+            new Field(3, "user_id", Label.Optional, FieldType.String, -1),
+            new Field(4, "reason", Label.Optional, FieldType.String, -1),
         };
 
         private static readonly Field[] FieldsPartyInviteEvent =
@@ -255,6 +257,13 @@ namespace Gamend
             new Field(9, "metadata_json", Label.Singular, FieldType.Bytes, -1),
         };
 
+        private static readonly Field[] FieldsChatRead =
+        {
+            new Field(1, "chat_type", Label.Singular, FieldType.String, -1),
+            new Field(2, "chat_ref_id", Label.Singular, FieldType.String, -1),
+            new Field(3, "last_read_message_id", Label.Singular, FieldType.String, -1),
+        };
+
         private static readonly Field[] FieldsChatMute =
         {
             new Field(1, "scope", Label.Singular, FieldType.String, -1),
@@ -274,6 +283,7 @@ namespace Gamend
             new Field(1, "tournament_id", Label.Singular, FieldType.String, -1),
             new Field(2, "slug", Label.Singular, FieldType.String, -1),
             new Field(3, "state", Label.Singular, FieldType.String, -1),
+            new Field(4, "entry_count", Label.Optional, FieldType.Int32, -1),
         };
 
         private static readonly Field[] FieldsTournamentMatchEvent =
@@ -284,6 +294,12 @@ namespace Gamend
             new Field(4, "round", Label.Singular, FieldType.Int32, -1),
             new Field(5, "deadline_at_ms", Label.Singular, FieldType.Int64, -1),
             new Field(6, "winner_entry_id", Label.Singular, FieldType.String, -1),
+        };
+
+        private static readonly Field[] FieldsLeaderboardEvent =
+        {
+            new Field(1, "leaderboard_id", Label.Singular, FieldType.String, -1),
+            new Field(2, "slug", Label.Singular, FieldType.String, -1),
         };
 
         private static readonly Field[] FieldsMatchmakingFound =
@@ -325,7 +341,7 @@ namespace Gamend
             new Field(7, "ready_count", Label.Singular, FieldType.Int32, -1),
             new Field(8, "your_state", Label.Singular, FieldType.String, -1),
             new Field(9, "reason", Label.Singular, FieldType.String, -1),
-            new Field(10, "participants", Label.Repeated, FieldType.Message, 29),
+            new Field(10, "participants", Label.Repeated, FieldType.Message, 31),
             new Field(11, "party_id", Label.Singular, FieldType.String, -1),
             new Field(12, "opened_by", Label.Singular, FieldType.String, -1),
             new Field(13, "metadata_json", Label.Singular, FieldType.Bytes, -1),
@@ -367,7 +383,7 @@ namespace Gamend
         private static readonly Field[] FieldsPlayResultEventPushed =
         {
             new Field(1, "result_id", Label.Singular, FieldType.String, -1),
-            new Field(2, "event", Label.Singular, FieldType.Message, 33),
+            new Field(2, "event", Label.Singular, FieldType.Message, 35),
         };
 
         private static readonly Field[] FieldsAccountBan =
@@ -465,9 +481,9 @@ namespace Gamend
 
         private static readonly Field[] FieldsRtcEnvelope =
         {
-            new Field(1, "call_hook", Label.Optional, FieldType.Message, 47),
-            new Field(2, "hook_reply", Label.Optional, FieldType.Message, 48),
-            new Field(3, "hook_error", Label.Optional, FieldType.Message, 49),
+            new Field(1, "call_hook", Label.Optional, FieldType.Message, 49),
+            new Field(2, "hook_reply", Label.Optional, FieldType.Message, 50),
+            new Field(3, "hook_error", Label.Optional, FieldType.Message, 51),
         };
 
         internal static readonly Message[] Messages =
@@ -494,10 +510,12 @@ namespace Gamend
             new Message("InventoryChange", FieldsInventoryChange),
             new Message("Purchase", FieldsPurchase),
             new Message("Entitlement", FieldsEntitlement),
+            new Message("ChatRead", FieldsChatRead),
             new Message("ChatMute", FieldsChatMute),
             new Message("ChatUnmute", FieldsChatUnmute),
             new Message("TournamentEvent", FieldsTournamentEvent),
             new Message("TournamentMatchEvent", FieldsTournamentMatchEvent),
+            new Message("LeaderboardEvent", FieldsLeaderboardEvent),
             new Message("MatchmakingFound", FieldsMatchmakingFound),
             new Message("MatchmakingTicketQueued", FieldsMatchmakingTicketQueued),
             new Message("MatchmakingTicketCancelled", FieldsMatchmakingTicketCancelled),
@@ -532,6 +550,8 @@ namespace Gamend
             ("lobby", "updated", "Lobby"),
             ("group", "updated", "Group"),
             ("party", "updated", "Party"),
+            ("tournament", "updated", "TournamentEvent"),
+            ("leaderboard", "updated", "LeaderboardEvent"),
             ("*", "notification_created", "Notification"),
             ("*", "notifications_read", "NotificationsRead"),
             ("*", "friend_updated", "FriendUpdate"),
@@ -547,6 +567,7 @@ namespace Gamend
             ("*", "chat_message_created", "ChatMessage"),
             ("*", "chat_message_updated", "ChatMessage"),
             ("*", "chat_message_deleted", "EntityId"),
+            ("*", "chat_read", "ChatRead"),
             ("*", "chat_muted", "ChatMute"),
             ("*", "chat_unmuted", "ChatUnmute"),
             ("*", "account_banned", "AccountBan"),
@@ -555,6 +576,7 @@ namespace Gamend
             ("*", "quest_completed", "QuestProgress"),
             ("*", "quest_claimed", "QuestProgress"),
             ("*", "group_invite_accepted", "GroupInviteEvent"),
+            ("*", "group_invite_declined", "GroupInviteEvent"),
             ("*", "group_invite_cancelled", "GroupInviteEvent"),
             ("*", "group_join_request_approved", "GroupInviteEvent"),
             ("*", "group_join_request_rejected", "GroupInviteEvent"),
@@ -607,12 +629,20 @@ namespace Gamend
             ("*", "member_online", "MemberEvent"),
             ("*", "member_offline", "MemberEvent"),
             ("*", "member_updated", "UserBrief"),
+            ("*", "join_request_created", "MemberEvent"),
+            ("*", "join_request_cancelled", "MemberEvent"),
             ("*", "join_request_approved", "MemberEvent"),
             ("*", "join_request_rejected", "MemberEvent"),
+            ("group", "deleted", "EntityId"),
+            ("tournament", "deleted", "TournamentEvent"),
+            ("leaderboard", "deleted", "LeaderboardEvent"),
             ("*", "group_created", "Group"),
             ("*", "group_updated", "Group"),
             ("*", "group_deleted", "EntityId"),
             ("*", "disbanded", "PartyRef"),
+            ("*", "match_resolved", "TournamentMatchEvent"),
+            ("*", "records_changed", "LeaderboardEvent"),
+            ("*", "quests_changed", "Empty"),
             ("*", "user_rejoined", "SignalingPeer"),
             ("*", "offer", "SignalingSdp"),
             ("*", "answer", "SignalingSdp"),

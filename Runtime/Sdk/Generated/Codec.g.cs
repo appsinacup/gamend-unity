@@ -992,6 +992,7 @@ namespace Gamend.Models
             var v = new GroupJoinRequest();
             v.DisplayName = Field<string>(o, "display_name", ReadString, v.DisplayName);
             v.GroupId = Field<string>(o, "group_id", ReadString, v.GroupId);
+            v.GroupTitle = Field<string>(o, "group_title", ReadString, v.GroupTitle);
             v.Id = Field<string>(o, "id", ReadString, v.Id);
             v.InsertedAt = Field<string>(o, "inserted_at", ReadString, v.InsertedAt);
             v.Status = Field<string>(o, "status", ReadString, v.Status);
@@ -1007,6 +1008,7 @@ namespace Gamend.Models
             var j = new JObject();
             j["display_name"] = WriteString(v.DisplayName);
             j["group_id"] = WriteString(v.GroupId);
+            j["group_title"] = WriteString(v.GroupTitle);
             j["id"] = WriteString(v.Id);
             j["inserted_at"] = WriteString(v.InsertedAt);
             j["status"] = WriteString(v.Status);
@@ -2125,6 +2127,7 @@ namespace Gamend.Models
             v.IsOnline = Field<bool>(o, "is_online", ReadBool, v.IsOnline);
             v.LastSeenAt = Field<string>(o, "last_seen_at", ReadString, v.LastSeenAt);
             v.Metadata = Field<JToken>(o, "metadata", ReadToken, v.Metadata);
+            v.ProfileUrl = Field<string>(o, "profile_url", ReadString, v.ProfileUrl);
             v.Username = Field<string>(o, "username", ReadString, v.Username);
             value = v;
             return true;
@@ -2141,6 +2144,7 @@ namespace Gamend.Models
             j["is_online"] = WriteBool(v.IsOnline);
             j["last_seen_at"] = WriteString(v.LastSeenAt);
             j["metadata"] = WriteToken(v.Metadata);
+            j["profile_url"] = WriteString(v.ProfileUrl);
             j["username"] = WriteString(v.Username);
             return j;
         }
@@ -2728,6 +2732,25 @@ namespace Gamend.Models
             return j;
         }
 
+        public static bool ReadStripePortal(JToken j, out StripePortal value)
+        {
+            value = null;
+            var o = j as JObject;
+            if (o == null) return false;
+            var v = new StripePortal();
+            v.PortalUrl = Field<string>(o, "portal_url", ReadString, v.PortalUrl);
+            value = v;
+            return true;
+        }
+
+        public static JToken WriteStripePortal(StripePortal v)
+        {
+            if (v == null) return JValue.CreateNull();
+            var j = new JObject();
+            j["portal_url"] = WriteString(v.PortalUrl);
+            return j;
+        }
+
         public static bool ReadTimeZones(JToken j, out TimeZones value)
         {
             value = null;
@@ -3225,6 +3248,8 @@ namespace Gamend.Models
             [typeof(List<SteamCheckout>)] = j => { List<SteamCheckout> v; return ListOf<SteamCheckout>(ReadSteamCheckout)(j, out v) ? v : null; },
             [typeof(StripeCheckout)] = j => { StripeCheckout v; return ReadStripeCheckout(j, out v) ? v : null; },
             [typeof(List<StripeCheckout>)] = j => { List<StripeCheckout> v; return ListOf<StripeCheckout>(ReadStripeCheckout)(j, out v) ? v : null; },
+            [typeof(StripePortal)] = j => { StripePortal v; return ReadStripePortal(j, out v) ? v : null; },
+            [typeof(List<StripePortal>)] = j => { List<StripePortal> v; return ListOf<StripePortal>(ReadStripePortal)(j, out v) ? v : null; },
             [typeof(TimeZones)] = j => { TimeZones v; return ReadTimeZones(j, out v) ? v : null; },
             [typeof(List<TimeZones>)] = j => { List<TimeZones> v; return ListOf<TimeZones>(ReadTimeZones)(j, out v) ? v : null; },
             [typeof(TournamentEntry)] = j => { TournamentEntry v; return ReadTournamentEntry(j, out v) ? v : null; },

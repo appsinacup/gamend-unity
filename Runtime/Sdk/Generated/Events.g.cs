@@ -13,6 +13,7 @@ namespace Gamend
         public const string AccountBanned = "account_banned";
         public const string AccountUnbanned = "account_unbanned";
         public const string ChatMuted = "chat_muted";
+        public const string ChatRead = "chat_read";
         public const string ChatUnmuted = "chat_unmuted";
         public const string EntitlementChanged = "entitlement_changed";
         public const string FriendAdded = "friend_added";
@@ -32,7 +33,10 @@ namespace Gamend
         public const string GroupDeleted = "group_deleted";
         public const string GroupInviteAccepted = "group_invite_accepted";
         public const string GroupInviteCancelled = "group_invite_cancelled";
+        public const string GroupInviteDeclined = "group_invite_declined";
         public const string GroupJoinRequestApproved = "group_join_request_approved";
+        public const string GroupJoinRequestCancelled = "group_join_request_cancelled";
+        public const string GroupJoinRequestCreated = "group_join_request_created";
         public const string GroupJoinRequestRejected = "group_join_request_rejected";
         public const string GroupListUpdated = "group_list_updated";
         public const string GroupMemberDemoted = "group_member_demoted";
@@ -45,8 +49,12 @@ namespace Gamend
         public const string GroupMemberUpdated = "group_member_updated";
         public const string GroupUpdated = "group_updated";
         public const string InventoryUpdated = "inventory_updated";
+        public const string JoinedGroupDeleted = "joined_group_deleted";
         public const string KvDeleted = "kv_deleted";
         public const string KvUpdated = "kv_updated";
+        public const string LeaderboardDeleted = "leaderboard_deleted";
+        public const string LeaderboardRecordsChanged = "leaderboard_records_changed";
+        public const string LeaderboardUpdated = "leaderboard_updated";
         public const string LobbyChatMessage = "lobby_chat_message";
         public const string LobbyChatMessageDeleted = "lobby_chat_message_deleted";
         public const string LobbyChatMessageUpdated = "lobby_chat_message_updated";
@@ -86,6 +94,7 @@ namespace Gamend
         public const string QuestClaimed = "quest_claimed";
         public const string QuestCompleted = "quest_completed";
         public const string QuestProgress = "quest_progress";
+        public const string QuestsChanged = "quests_changed";
         public const string ReadyCheckFailed = "ready_check_failed";
         public const string ReadyCheckPassed = "ready_check_passed";
         public const string ReadyCheckStarted = "ready_check_started";
@@ -108,6 +117,9 @@ namespace Gamend
         public const string TournamentUpdated = "tournament_updated";
         public const string UserUpdated = "user_updated";
         public const string WalletUpdated = "wallet_updated";
+        public const string WatchedTournamentDeleted = "watched_tournament_deleted";
+        public const string WatchedTournamentMatchResolved = "watched_tournament_match_resolved";
+        public const string WatchedTournamentUpdated = "watched_tournament_updated";
         public const string WebrtcAnswer = "webrtc_answer";
         public const string WebrtcChannelClosed = "webrtc_channel_closed";
         public const string WebrtcChannelOpen = "webrtc_channel_open";
@@ -149,6 +161,7 @@ namespace Gamend
             new Row("user", "chat_message_created", "friend_chat_message"),
             new Row("user", "chat_message_updated", "friend_chat_message_updated"),
             new Row("user", "chat_message_deleted", "friend_chat_message_deleted"),
+            new Row("user", "chat_read", "chat_read"),
             new Row("user", "chat_muted", "chat_muted"),
             new Row("user", "chat_unmuted", "chat_unmuted"),
             new Row("user", "account_banned", "account_banned"),
@@ -157,6 +170,7 @@ namespace Gamend
             new Row("user", "quest_completed", "quest_completed"),
             new Row("user", "quest_claimed", "quest_claimed"),
             new Row("user", "group_invite_accepted", "group_invite_accepted"),
+            new Row("user", "group_invite_declined", "group_invite_declined"),
             new Row("user", "group_invite_cancelled", "group_invite_cancelled"),
             new Row("user", "group_join_request_approved", "group_join_request_approved"),
             new Row("user", "group_join_request_rejected", "group_join_request_rejected"),
@@ -219,8 +233,11 @@ namespace Gamend
             new Row("group", "member_online", "group_member_online"),
             new Row("group", "member_offline", "group_member_offline"),
             new Row("group", "member_updated", "group_member_updated"),
+            new Row("group", "join_request_created", "group_join_request_created"),
+            new Row("group", "join_request_cancelled", "group_join_request_cancelled"),
             new Row("group", "join_request_approved", "group_join_request_approved"),
             new Row("group", "join_request_rejected", "group_join_request_rejected"),
+            new Row("group", "deleted", "joined_group_deleted"),
             new Row("group", "chat_message_created", "group_chat_message"),
             new Row("group", "chat_message_updated", "group_chat_message_updated"),
             new Row("group", "chat_message_deleted", "group_chat_message_deleted"),
@@ -241,6 +258,13 @@ namespace Gamend
             new Row("party", "chat_message_created", "party_chat_message"),
             new Row("party", "chat_message_updated", "party_chat_message_updated"),
             new Row("party", "chat_message_deleted", "party_chat_message_deleted"),
+            new Row("tournament", "updated", "watched_tournament_updated"),
+            new Row("tournament", "match_resolved", "watched_tournament_match_resolved"),
+            new Row("tournament", "deleted", "watched_tournament_deleted"),
+            new Row("leaderboard", "records_changed", "leaderboard_records_changed"),
+            new Row("leaderboard", "updated", "leaderboard_updated"),
+            new Row("leaderboard", "deleted", "leaderboard_deleted"),
+            new Row("quests", "quests_changed", "quests_changed"),
             new Row("signaling", "user_joined", "signaling_user_joined"),
             new Row("signaling", "user_rejoined", "signaling_user_rejoined"),
             new Row("signaling", "user_left", "signaling_user_left"),

@@ -563,7 +563,8 @@ namespace Gamend.Models
     }
 
     /// <summary>
-    /// A friend request
+    /// A friend request. Both users' `is_online` and `last_seen_at` are blank (false,
+    /// 1970-01-01T00:00:00Z) until it is accepted
     /// </summary>
     public sealed class FriendRequest
     {
@@ -762,12 +763,22 @@ namespace Gamend.Models
     /// </summary>
     public sealed class GroupJoinRequest
     {
+        /// <summary>
+        /// Set in lists; empty in the answer to one request
+        /// </summary>
         public string DisplayName { get; set; } = "";
         public string GroupId { get; set; } = "";
+        /// <summary>
+        /// Set in lists; empty in the answer to one request
+        /// </summary>
+        public string GroupTitle { get; set; } = "";
         public string Id { get; set; } = "";
         public string InsertedAt { get; set; } = "";
         public string Status { get; set; } = "";
         public string UserId { get; set; } = "";
+        /// <summary>
+        /// Set in lists; empty in the answer to one request
+        /// </summary>
         public string Username { get; set; } = "";
     }
 
@@ -786,7 +797,13 @@ namespace Gamend.Models
         /// When they joined
         /// </summary>
         public string InsertedAt { get; set; } = "";
+        /// <summary>
+        /// False for a caller who is not in the group
+        /// </summary>
         public bool IsOnline { get; set; }
+        /// <summary>
+        /// 1970-01-01T00:00:00Z for a caller who is not in the group
+        /// </summary>
         public string LastSeenAt { get; set; } = "";
         /// <summary>
         /// The avatar: an image we host, or one of the server's icons
@@ -1646,13 +1663,25 @@ namespace Gamend.Models
         public string DisplayName { get; set; } = "";
         public string Id { get; set; } = "";
         public bool IsActivated { get; set; }
+        /// <summary>
+        /// Always false here: presence is for friends and members of a shared room
+        /// </summary>
         public bool IsOnline { get; set; }
+        /// <summary>
+        /// Always 1970-01-01T00:00:00Z here, as `is_online` is always false
+        /// </summary>
         public string LastSeenAt { get; set; } = "";
         /// <summary>
         /// User metadata, restricted to the keys named by the :public_user_metadata_keys
         /// setting. Empty by default.
         /// </summary>
         public JToken Metadata { get; set; } = JValue.CreateNull();
+        /// <summary>
+        /// The avatar: an image we host, or one of the server's icons
+        /// (`/icons/&lt;name&gt;.svg?color=&lt;color&gt;`), one the user's id gives them when
+        /// they set none. Empty when signed out
+        /// </summary>
+        public string ProfileUrl { get; set; } = "";
         /// <summary>
         /// Unique handle
         /// </summary>
@@ -2098,6 +2127,14 @@ namespace Gamend.Models
         public string CheckoutUrl { get; set; } = "";
         public string ProviderSessionId { get; set; } = "";
         public Purchase Purchase { get; set; } = new Purchase();
+    }
+
+    /// <summary>
+    /// A short-lived link to the player's Stripe billing portal
+    /// </summary>
+    public sealed class StripePortal
+    {
+        public string PortalUrl { get; set; } = "";
     }
 
     /// <summary>
