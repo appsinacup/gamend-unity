@@ -363,6 +363,29 @@ namespace Gamend.Models
     }
 
     /// <summary>
+    /// The host's line, badge and mark for a player
+    /// </summary>
+    public sealed class PlayerCard
+    {
+        /// <summary>
+        /// The tag beside the name (`:user_badge`, "Pro"); empty for none
+        /// </summary>
+        public string Badge { get; set; } = "";
+        /// <summary>
+        /// What the host draws on the avatar (`:user_mark`, a level); empty for none
+        /// </summary>
+        public string Mark { get; set; } = "";
+        /// <summary>
+        /// The line under the name (`:user_title`), in the reader's language; empty for none
+        /// </summary>
+        public string Title { get; set; } = "";
+        /// <summary>
+        /// The host's class for that line (`:user_title_class`), its look; empty for none
+        /// </summary>
+        public string TitleClass { get; set; } = "";
+    }
+
+    /// <summary>
     /// Which sign-in methods are linked to the account
     /// </summary>
     public sealed class LinkedProviders
@@ -385,6 +408,7 @@ namespace Gamend.Models
         /// The account's ban while it is banned, else null
         /// </summary>
         public AccountBan Ban { get; set; }
+        public PlayerCard Card { get; set; } = new PlayerCard();
         /// <summary>
         /// Chosen name
         /// </summary>
@@ -481,29 +505,6 @@ namespace Gamend.Models
         /// A human-readable explanation
         /// </summary>
         public string Message { get; set; } = "";
-    }
-
-    /// <summary>
-    /// The host's line, badge and mark for a player
-    /// </summary>
-    public sealed class PlayerCard
-    {
-        /// <summary>
-        /// The tag beside the name (`:user_badge`, "Pro"); empty for none
-        /// </summary>
-        public string Badge { get; set; } = "";
-        /// <summary>
-        /// What the host draws on the avatar (`:user_mark`, a level); empty for none
-        /// </summary>
-        public string Mark { get; set; } = "";
-        /// <summary>
-        /// The line under the name (`:user_title`), in the reader's language; empty for none
-        /// </summary>
-        public string Title { get; set; } = "";
-        /// <summary>
-        /// The host's class for that line (`:user_title_class`), its look; empty for none
-        /// </summary>
-        public string TitleClass { get; set; } = "";
     }
 
     /// <summary>

@@ -477,6 +477,31 @@ namespace Gamend.Models
             return j;
         }
 
+        public static bool ReadPlayerCard(JToken j, out PlayerCard value)
+        {
+            value = null;
+            var o = j as JObject;
+            if (o == null) return false;
+            var v = new PlayerCard();
+            v.Badge = Field<string>(o, "badge", ReadString, v.Badge);
+            v.Mark = Field<string>(o, "mark", ReadString, v.Mark);
+            v.Title = Field<string>(o, "title", ReadString, v.Title);
+            v.TitleClass = Field<string>(o, "title_class", ReadString, v.TitleClass);
+            value = v;
+            return true;
+        }
+
+        public static JToken WritePlayerCard(PlayerCard v)
+        {
+            if (v == null) return JValue.CreateNull();
+            var j = new JObject();
+            j["badge"] = WriteString(v.Badge);
+            j["mark"] = WriteString(v.Mark);
+            j["title"] = WriteString(v.Title);
+            j["title_class"] = WriteString(v.TitleClass);
+            return j;
+        }
+
         public static bool ReadLinkedProviders(JToken j, out LinkedProviders value)
         {
             value = null;
@@ -515,6 +540,7 @@ namespace Gamend.Models
             if (o == null) return false;
             var v = new CurrentUser();
             v.Ban = Field<AccountBan>(o, "ban", ReadAccountBan, v.Ban);
+            v.Card = Field<PlayerCard>(o, "card", ReadPlayerCard, v.Card);
             v.DisplayName = Field<string>(o, "display_name", ReadString, v.DisplayName);
             v.Email = Field<string>(o, "email", ReadString, v.Email);
             v.HasPassword = Field<bool>(o, "has_password", ReadBool, v.HasPassword);
@@ -536,6 +562,7 @@ namespace Gamend.Models
             if (v == null) return JValue.CreateNull();
             var j = new JObject();
             j["ban"] = WriteAccountBan(v.Ban);
+            j["card"] = WritePlayerCard(v.Card);
             j["display_name"] = WriteString(v.DisplayName);
             j["email"] = WriteString(v.Email);
             j["has_password"] = WriteBool(v.HasPassword);
@@ -625,31 +652,6 @@ namespace Gamend.Models
             j["error"] = WriteString(v.Error);
             j["errors"] = MapWriter<List<string>>(ListWriter<string>(WriteString))(v.Errors);
             j["message"] = WriteString(v.Message);
-            return j;
-        }
-
-        public static bool ReadPlayerCard(JToken j, out PlayerCard value)
-        {
-            value = null;
-            var o = j as JObject;
-            if (o == null) return false;
-            var v = new PlayerCard();
-            v.Badge = Field<string>(o, "badge", ReadString, v.Badge);
-            v.Mark = Field<string>(o, "mark", ReadString, v.Mark);
-            v.Title = Field<string>(o, "title", ReadString, v.Title);
-            v.TitleClass = Field<string>(o, "title_class", ReadString, v.TitleClass);
-            value = v;
-            return true;
-        }
-
-        public static JToken WritePlayerCard(PlayerCard v)
-        {
-            if (v == null) return JValue.CreateNull();
-            var j = new JObject();
-            j["badge"] = WriteString(v.Badge);
-            j["mark"] = WriteString(v.Mark);
-            j["title"] = WriteString(v.Title);
-            j["title_class"] = WriteString(v.TitleClass);
             return j;
         }
 
@@ -3089,6 +3091,8 @@ namespace Gamend.Models
             [typeof(List<ClientLogPolicy>)] = j => { List<ClientLogPolicy> v; return ListOf<ClientLogPolicy>(ReadClientLogPolicy)(j, out v) ? v : null; },
             [typeof(ClientLogResult)] = j => { ClientLogResult v; return ReadClientLogResult(j, out v) ? v : null; },
             [typeof(List<ClientLogResult>)] = j => { List<ClientLogResult> v; return ListOf<ClientLogResult>(ReadClientLogResult)(j, out v) ? v : null; },
+            [typeof(PlayerCard)] = j => { PlayerCard v; return ReadPlayerCard(j, out v) ? v : null; },
+            [typeof(List<PlayerCard>)] = j => { List<PlayerCard> v; return ListOf<PlayerCard>(ReadPlayerCard)(j, out v) ? v : null; },
             [typeof(LinkedProviders)] = j => { LinkedProviders v; return ReadLinkedProviders(j, out v) ? v : null; },
             [typeof(List<LinkedProviders>)] = j => { List<LinkedProviders> v; return ListOf<LinkedProviders>(ReadLinkedProviders)(j, out v) ? v : null; },
             [typeof(CurrentUser)] = j => { CurrentUser v; return ReadCurrentUser(j, out v) ? v : null; },
@@ -3099,8 +3103,6 @@ namespace Gamend.Models
             [typeof(List<Entitlement>)] = j => { List<Entitlement> v; return ListOf<Entitlement>(ReadEntitlement)(j, out v) ? v : null; },
             [typeof(ErrorResponse)] = j => { ErrorResponse v; return ReadErrorResponse(j, out v) ? v : null; },
             [typeof(List<ErrorResponse>)] = j => { List<ErrorResponse> v; return ListOf<ErrorResponse>(ReadErrorResponse)(j, out v) ? v : null; },
-            [typeof(PlayerCard)] = j => { PlayerCard v; return ReadPlayerCard(j, out v) ? v : null; },
-            [typeof(List<PlayerCard>)] = j => { List<PlayerCard> v; return ListOf<PlayerCard>(ReadPlayerCard)(j, out v) ? v : null; },
             [typeof(Friend)] = j => { Friend v; return ReadFriend(j, out v) ? v : null; },
             [typeof(List<Friend>)] = j => { List<Friend> v; return ListOf<Friend>(ReadFriend)(j, out v) ? v : null; },
             [typeof(UserCard)] = j => { UserCard v; return ReadUserCard(j, out v) ? v : null; },
