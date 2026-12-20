@@ -19,7 +19,7 @@ namespace Gamend
         /// call_hook on the user channel.
         /// </summary>
         /// <remarks>
-        /// parameters: plugin (required), fn (required), args.
+        /// parameters: plugin (required), fn (required), args, idempotency_key.
         /// </remarks>
         public static Task<Reply> CallHook(Realtime realtime, JObject parameters)
         {

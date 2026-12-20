@@ -464,6 +464,7 @@ namespace Gamend
             new Field(3, "fn", Label.Singular, FieldType.String, -1),
             new Field(4, "args_json", Label.Optional, FieldType.Bytes, -1),
             new Field(5, "args_raw", Label.Optional, FieldType.Bytes, -1),
+            new Field(6, "idempotency_key", Label.Singular, FieldType.String, -1),
         };
 
         private static readonly Field[] FieldsRpcReply =

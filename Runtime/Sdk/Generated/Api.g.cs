@@ -25,6 +25,15 @@ namespace Gamend
             _rest = rest;
         }
 
+        /// <summary>The same operations, whose writes carry `key` as their
+        /// `Idempotency-Key`: the server runs a signed-in write once for a key, and
+        /// answers a retry with the first call's reply (`Rest.Keyed`).
+        /// `client.Api.Keyed(key).LobbiesCreateLobby(body)`.</summary>
+        public Api Keyed(string key)
+        {
+            return new Api(_rest.Keyed(key));
+        }
+
         // Authentication
 
         /// <summary>
