@@ -72,6 +72,7 @@ namespace Gamend
         public const string LobbyResultEnded = "lobby_result_ended";
         public const string LobbyResultEvent = "lobby_result_event";
         public const string LobbyResultStarted = "lobby_result_started";
+        public const string LobbyResultUpdated = "lobby_result_updated";
         public const string LobbyStateChanged = "lobby_state_changed";
         public const string LobbyUpdated = "lobby_updated";
         public const string MatchFound = "match_found";
@@ -102,6 +103,7 @@ namespace Gamend
         public const string ResultEnded = "result_ended";
         public const string ResultEvent = "result_event";
         public const string ResultStarted = "result_started";
+        public const string ResultUpdated = "result_updated";
         public const string SignalingAnswer = "signaling_answer";
         public const string SignalingIce = "signaling_ice";
         public const string SignalingOffer = "signaling_offer";
@@ -156,6 +158,7 @@ namespace Gamend
             new Row("user", "purchase_updated", "purchase_updated"),
             new Row("user", "entitlement_changed", "entitlement_changed"),
             new Row("user", "result_started", "result_started"),
+            new Row("user", "result_updated", "result_updated"),
             new Row("user", "result_event", "result_event"),
             new Row("user", "result_ended", "result_ended"),
             new Row("user", "chat_message_created", "friend_chat_message"),
@@ -218,6 +221,7 @@ namespace Gamend
             new Row("lobby", "chat_message_updated", "lobby_chat_message_updated"),
             new Row("lobby", "chat_message_deleted", "lobby_chat_message_deleted"),
             new Row("lobby", "result_started", "lobby_result_started"),
+            new Row("lobby", "result_updated", "lobby_result_updated"),
             new Row("lobby", "result_event", "lobby_result_event"),
             new Row("lobby", "result_ended", "lobby_result_ended"),
             new Row("lobbies", "lobby_created", "lobby_created"),
