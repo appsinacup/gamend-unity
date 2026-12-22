@@ -4,6 +4,6 @@ namespace Gamend
 {
     public static class GamendVersion
     {
-        public const string Value = "1.1.1651";
+        public const string Value = "1.1.1658";
     }
 }

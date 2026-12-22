@@ -2000,7 +2000,7 @@ namespace Gamend.Models
     }
 
     /// <summary>
-    /// A report about the game's content
+    /// A report about the game's content or another player
     /// </summary>
     public sealed class ReportRequest
     {
@@ -2030,7 +2030,8 @@ namespace Gamend.Models
         public string Kind { get; set; } = "";
         public string Locale { get; set; } = "";
         /// <summary>
-        /// What is reported, in the kind's own shape
+        /// What is reported, in the kind's own shape: `{"path": "/play"}` for `page`, `{"id":
+        /// "&lt;user id&gt;"}` for `player`
         /// </summary>
         public JToken Subject { get; set; } = JValue.CreateNull();
         /// <summary>
